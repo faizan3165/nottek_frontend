@@ -1,31 +1,34 @@
-# React + TypeScript + Vite
+# nottek
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Desktop app for **nottek** — a bot-free, cloud-free meeting transcription tool. Record your mic, get a clean timestamped transcript, saved locally. No bots. No cloud. Audio never leaves your machine.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Electron** + **React 18** + **TypeScript** via electron-vite
+- **Tailwind CSS v4** for styling
+- **WhisperX** (local) for transcription via a local FastAPI backend
 
-## Expanding the ESLint configuration
+## How it works
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
+1. Hit record — mic audio is captured via the browser's `MediaRecorder` API
+2. Hit stop — the full recording is converted to WAV and sent to the local backend
+3. **WhisperX** transcribes it on-device using your CPU
+4. Transcript appears in the app and is saved as a markdown file to `~/Desktop/Nottek/`
 
-- Configure the top-level `parserOptions` property like this:
+## Prerequisites
 
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+- Node.js 18+
+- The [nottek backend](../backend) running on `localhost:8000`
+
+## Development
+
+```bash
+npm install
+npm run dev
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
-# nottek_frontend
+## Build
+
+```bash
+npm run build
+```
